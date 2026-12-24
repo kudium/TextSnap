@@ -14,9 +14,13 @@
 
 TextSnap is a free, open-source macOS menu bar app inspired by tools like TextSniper. Press **⌘⇧2**, drag around text in an image, a PDF, a video frame, or another app, and paste it with **⌘V**. Recognition runs locally with Apple Vision.
 
-<p align="center">
-  <img src="docs/screenshots/welcome.png" width="560" alt="TextSnap welcome window explaining the shortcut and automatic clipboard copying">
-</p>
+## See TextSnap in action
+
+Select an address in a screenshot, then paste the recognized text into notes.
+
+[![TextSnap captures an address from an image and pastes the recognized text into notes](docs/demo.gif)](https://github.com/kudium/TextSnap/releases/download/v0.1.0/TextSnap-demo.mp4)
+
+[Watch the 16-second demo with sound](https://github.com/kudium/TextSnap/releases/download/v0.1.0/TextSnap-demo.mp4).
 
 ## What you get
 
@@ -65,6 +69,10 @@ SIGNING_IDENTITY="Your signing identity" ./scripts/build-app.sh
 To build the universal release ZIP, run `./scripts/build-release.sh` with a Developer ID Application certificate available in your keychain. The script builds both architectures, signs with the hardened runtime, runs the OCR self-test and creates checksums in `dist/release`. Set `SIGNING_IDENTITY` to select a certificate. If you have stored `notarytool` credentials, set `NOTARY_PROFILE` to submit, staple and package a notarized app. Never commit signing keys or notarization credentials.
 
 ## Capture your first text
+
+<p align="center">
+  <img src="docs/screenshots/welcome.png" width="560" alt="TextSnap welcome window explaining the shortcut and automatic clipboard copying">
+</p>
 
 1. Open TextSnap and find its text-viewfinder icon in the menu bar.
 2. Press **Command + Shift + 2**.
