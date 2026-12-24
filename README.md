@@ -39,7 +39,7 @@ Requires **macOS 14 or later**. The universal app supports **Apple silicon and I
 3. Open TextSnap and grant Screen Recording access when asked.
 4. Press **⌘⇧2**, select text and paste with **⌘V**.
 
-The download is signed with Kudium's Developer ID certificate, but **this release is not notarized**. If macOS blocks it on first launch, attempt to open the app, then go to **System Settings > Privacy & Security > Open Anyway** and confirm **Open**. This approval is separate from Screen Recording access. Only do this for the app downloaded from this repository's release.
+The download is **Developer ID signed and notarized by Apple**, with the approval ticket stapled to the app. It passes Gatekeeper verification and does not require **Open Anyway**. macOS may still show its normal first-open confirmation, and you must grant Screen Recording access separately when asked. If you downloaded an earlier copy of v0.1.0 before notarization, download the updated ZIP.
 
 [Release notes](https://github.com/kudium/TextSnap/releases/tag/v0.1.0) and [SHA-256 checksums](https://github.com/kudium/TextSnap/releases/download/v0.1.0/SHA256SUMS.txt) are available alongside the download. You can verify the ZIP by downloading both files into the same folder and running `shasum -a 256 -c SHA256SUMS.txt` there.
 
