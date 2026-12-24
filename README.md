@@ -28,9 +28,24 @@ TextSnap is a free, open-source macOS menu bar app inspired by tools like TextSn
 - **A native menu bar app:** optional confirmation sound and launch at login.
 - **No accounts or cloud OCR:** no network requests, capture files, or text history during normal use.
 
-## Build and install
+## Download and install
 
-This initial release is distributed as source. You need **macOS 14 or later** and a **Swift 6 toolchain**, such as Xcode 16 or later. There are no third-party package dependencies. Both Apple silicon and Intel Macs can build from source using Apple's supported toolchain.
+**[Download TextSnap for macOS](https://github.com/kudium/TextSnap/releases/download/v0.1.0/TextSnap-0.1.0-universal-macOS.zip)**
+
+Requires **macOS 14 or later**. The universal app supports **Apple silicon and Intel Macs**. No Xcode, Swift toolchain or Node.js installation is needed.
+
+1. Download and unzip the app.
+2. Move **TextSnap.app** into **Applications**.
+3. Open TextSnap and grant Screen Recording access when asked.
+4. Press **⌘⇧2**, select text and paste with **⌘V**.
+
+The download is signed with Kudium's Developer ID certificate, but **this release is not notarized**. If macOS blocks it on first launch, attempt to open the app, then go to **System Settings > Privacy & Security > Open Anyway** and confirm **Open**. This approval is separate from Screen Recording access. Only do this for the app downloaded from this repository's release.
+
+[Release notes](https://github.com/kudium/TextSnap/releases/tag/v0.1.0) and [SHA-256 checksums](https://github.com/kudium/TextSnap/releases/download/v0.1.0/SHA256SUMS.txt) are available alongside the download. You can verify the ZIP by downloading both files into the same folder and running `shasum -a 256 -c SHA256SUMS.txt` there.
+
+## Build from source
+
+For development, you need **macOS 14 or later** and a **Swift 6 toolchain**, such as Xcode 16 or later. There are no third-party package dependencies. Both Apple silicon and Intel Macs can build from source using Apple's supported toolchain.
 
 ```sh
 git clone https://github.com/kudium/TextSnap.git
@@ -47,7 +62,7 @@ Keep TextSnap at `/Applications/TextSnap.app` for daily use. The build script si
 SIGNING_IDENTITY="Your signing identity" ./scripts/build-app.sh
 ```
 
-Developer ID signing and notarization are not included in this source release. A future packaged release can provide a notarized download.
+To build the universal release ZIP, run `./scripts/build-release.sh` with a Developer ID Application certificate available in your keychain. The script builds both architectures, signs with the hardened runtime, runs the OCR self-test and creates checksums in `dist/release`. Set `SIGNING_IDENTITY` to select a certificate. If you have stored `notarytool` credentials, set `NOTARY_PROFILE` to submit, staple and package a notarized app. Never commit signing keys or notarization credentials.
 
 ## Capture your first text
 
